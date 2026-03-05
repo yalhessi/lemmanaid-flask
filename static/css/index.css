@@ -1,0 +1,184 @@
+/*
+ * Globals
+ */
+
+
+/* Custom default button */
+.btn-light,
+.btn-light:hover,
+.btn-light:focus {
+  color: #333;
+  text-shadow: none; /* Prevent inheritance from `body` */
+}
+
+
+/*
+ * Base structure
+ */
+
+body {
+  /* text-shadow: 0 .05rem .1rem rgba(0, 0, 0, .5); */
+  /* box-shadow: inset 0 0 5rem rgba(0, 0, 0, .5); */
+}
+
+.cover-container {
+  max-width: 96rem;
+}
+
+.page-header {
+  text-align: center;
+  margin: 0 auto 1.75rem;
+}
+
+.page-title {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.nav-tabs .nav-link {
+  color: #d0d7de;
+}
+
+.nav-tabs .nav-link.active {
+  color: #111;
+  font-weight: 600;
+}
+
+.workflow-step .fixed-table-container {
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.workflow {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.workflow-step {
+  width: 100%;
+  max-width: 78rem;
+  margin: 0 auto;
+  text-align: left;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 0.75rem;
+  background: rgba(0, 0, 0, 0.15);
+  padding: 1rem;
+}
+
+.step-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.step-badge {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #cfe2ff;
+  background-color: rgba(13, 110, 253, 0.25);
+  border: 1px solid rgba(13, 110, 253, 0.45);
+  border-radius: 999px;
+  padding: 0.2rem 0.6rem;
+}
+
+.step-title {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.step-help {
+  font-size: 0.9rem;
+  opacity: 0.85;
+  margin-bottom: 0.75rem;
+}
+
+.step-input {
+  margin-bottom: 0.75rem;
+}
+
+.step-actions {
+  margin-bottom: 0.75rem;
+}
+
+.step-message .alert {
+  margin-bottom: 0;
+}
+
+.step-message {
+  margin-top: 0.75rem;
+}
+
+.step-output {
+  margin-top: 0.75rem;
+}
+
+.step-output .card {
+  border-radius: 0.5rem;
+}
+
+.step-output .candidate-list {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.step-output .candidate-item {
+  margin-bottom: 0.4rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.step-search {
+  width: 100%;
+  padding-left: 2.2rem;
+}
+
+.action-button {
+  min-width: 12rem;
+}
+
+.step-search-wrap {
+  position: relative;
+  width: 100%;
+  margin-bottom: 0.5rem;
+}
+
+.step-search-icon {
+  position: absolute;
+  left: 0.7rem;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.step-action-button {
+  min-width: 12rem;
+}
+
+
+/*
+ * Header
+ */
+
+.nav-masthead .nav-link {
+  color: rgba(255, 255, 255, .5);
+  border-bottom: .25rem solid transparent;
+}
+
+.nav-masthead .nav-link:hover,
+.nav-masthead .nav-link:focus {
+  border-bottom-color: rgba(255, 255, 255, .25);
+}
+
+.nav-masthead .nav-link + .nav-link {
+  margin-left: 1rem;
+}
+
+.nav-masthead .active {
+  color: #fff;
+  border-bottom-color: #fff;
+}

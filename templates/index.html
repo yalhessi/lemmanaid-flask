@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en" class="h-100" data-bs-theme="auto">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lemmanaid Demo</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-table@1.25.0/dist/bootstrap-table.min.css">
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-table@1.25.0/dist/extensions/reorder-rows/bootstrap-table-reorder-rows.css">
+  <link rel="stylesheet" type="text/css" href="{{ url_for('static',filename='css/index.css') }}">
+  <style>
+    .bd-placeholder-img {
+      font-size: 1.125rem;
+      text-anchor: middle;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      user-select: none;
+    }
+
+    @media (min-width: 768px) {
+      .bd-placeholder-img-lg {
+        font-size: 3.5rem;
+      }
+    }
+
+    .b-example-divider {
+      width: 100%;
+      height: 3rem;
+      background-color: #0000001a;
+      border: solid rgba(0, 0, 0, 0.15);
+      border-width: 1px 0;
+      box-shadow:
+        inset 0 0.5em 1.5em #0000001a,
+        inset 0 0.125em 0.5em #00000026;
+    }
+
+    .b-example-vr {
+      flex-shrink: 0;
+      width: 1.5rem;
+      height: 100vh;
+    }
+
+    .bi {
+      vertical-align: -0.125em;
+      fill: currentColor;
+    }
+
+    .nav-scroller {
+      position: relative;
+      z-index: 2;
+      height: 2.75rem;
+      overflow-y: hidden;
+    }
+
+    .nav-scroller .nav {
+      display: flex;
+      flex-wrap: nowrap;
+      padding-bottom: 1rem;
+      margin-top: -1px;
+      overflow-x: auto;
+      text-align: center;
+      white-space: nowrap;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .btn-bd-primary {
+      --bd-violet-bg: #712cf9;
+      --bd-violet-rgb: 112.520718, 44.062154, 249.437846;
+      --bs-btn-font-weight: 600;
+      --bs-btn-color: var(--bs-white);
+      --bs-btn-bg: var(--bd-violet-bg);
+      --bs-btn-border-color: var(--bd-violet-bg);
+      --bs-btn-hover-color: var(--bs-white);
+      --bs-btn-hover-bg: #6528e0;
+      --bs-btn-hover-border-color: #6528e0;
+      --bs-btn-focus-shadow-rgb: var(--bd-violet-rgb);
+      --bs-btn-active-color: var(--bs-btn-hover-color);
+      --bs-btn-active-bg: #5a23c8;
+      --bs-btn-active-border-color: #5a23c8;
+    }
+
+    .bd-mode-toggle {
+      z-index: 1500;
+    }
+
+    .bd-mode-toggle .bi {
+      width: 1em;
+      height: 1em;
+    }
+
+    .bd-mode-toggle .dropdown-menu .active .bi {
+      display: block !important;
+    }
+  </style>
+</head>
+
+<body class="d-flex h-100 text-center text-bg-dark">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tablednd@1.0.5/dist/jquery.tablednd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap-table@1.25.0/dist/bootstrap-table.min.js"></script>
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap-table@1.25.0/dist/extensions/reorder-rows/bootstrap-table-reorder-rows.min.js"></script>
+
+
+
+  <div class="cover-container d-flex w-100 h-100 p-3 mx-auto flex-column">
+    <header class="page-header">
+      <div>
+        <h1 class="page-title mb-0">Lemmanaid Demo</h1>
+      </div>
+    </header>
+    <main class="px-3">
+      <ul class="nav nav-tabs mb-3 justify-content-start" id="generation-tabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" id="tab-pure-neural" type="button" data-mode="pure">
+            Purely Neural
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="tab-neuro-symbolic" type="button" data-mode="neuro">
+            Neuro-Symbolic
+          </button>
+        </li>
+      </ul>
+      <div class="lead workflow">
+        <section class="workflow-step">
+          <div class="step-header">
+            <span class="step-badge">Step 1</span>
+            <h4 class="step-title">Extract Symbols</h4>
+          </div>
+          <p class="step-help">Paste your theory and click <strong>Get Symbols</strong>.</p>
+          <form id="symbols-form" action="/get_symbols" method="post">
+            <div class="step-input">
+              <textarea class="form-control" id="exampleFormControlTextarea1" rows="10"
+                name="theory_src">{% if src_thy %}{{ src_thy }}{% endif %}</textarea>
+              <div id="codeHelp" class="form-text">Put a theory file here</div>
+            </div>
+            <div class="step-actions">
+              <button id="symbols-button" name="symbolsButton" type="submit" class="btn btn-primary action-button step-action-button">Get Symbols</button>
+            </div>
+          </form>
+          <div id="job-status" class="step-message"></div>
+        </section>
+
+        <section class="workflow-step">
+          <div class="step-header">
+            <span class="step-badge">Step 2</span>
+            <h4 class="step-title">Generate Template</h4>
+          </div>
+          <p class="step-help">Select symbols in the table, then click <strong>Generate Template</strong>.</p>
+          <div class="step-input">
+            <div class="step-search-wrap">
+              <span class="step-search-icon" aria-hidden="true">🔍</span>
+              <input id="symbol-search" type="text" class="form-control step-search"
+                placeholder="Search symbols or types">
+            </div>
+            <table id="table" data-pagination="true" data-search="false" data-show-toggle="false" data-toolbar=".toolbar"
+              data-use-row-attr-func="true" data-reorderable-rows="true">
+              <thead>
+                <tr>
+                  <th data-field="state" data-checkbox="true" data-sortable="true">
+                    ID
+                  </th>
+                  <th data-field="symbol" data-sortable="true">
+                    Symbol
+                  </th>
+                  <th data-field="type" data-sortable="true">
+                    Type
+                  </th>
+                </tr>
+              </thead>
+            </table>
+          </div>
+          <div class="step-actions">
+            <button id="llm-button" type="button" class="btn btn-primary action-button step-action-button">Generate Candidate</button>
+          </div>
+          <div id="llm-status" class="step-message"></div>
+          <div id="llm-output" class="step-output"></div>
+        </section>
+
+        <section class="workflow-step" id="step3-section">
+          <div class="step-header">
+            <span class="step-badge">Step 3</span>
+            <h4 class="step-title">Expand With RoughSpec</h4>
+          </div>
+          <p class="step-help">Use the generated template and selected symbols to produce RoughSpec candidates.</p>
+          <div class="step-actions">
+            <button id="roughspec-button" type="button" class="btn btn-primary action-button step-action-button">Generate RoughSpec Candidates</button>
+          </div>
+          <div id="roughspec-status" class="step-message"></div>
+          <div id="roughspec-output" class="step-output"></div>
+        </section>
+
+      </div>
+    </main>
+    <footer class="mt-auto text-white-50">
+    </footer>
+  </div>
+  <script id="page-data" type="application/json">
+    {{ {"data": data}|tojson }}
+  </script>
+  <script src="{{ url_for('static', filename='js/api/client.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/ui/table.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/ui/modes.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/features/step1.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/features/step2.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/features/step3.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/index.js') }}"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+    crossorigin="anonymous"></script>
+</body>
+
+</html>
